@@ -1,0 +1,690 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
+/* 전체 페이지 */
+
+.hello-page {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  background: #ffffff;
+  overflow: hidden;
+  z-index: 5;
+
+  font-family: "Cutive Mono", monospace;
+  color: #45413d;
+
+  animation: helloFadeIn 1s ease both;
+}
+
+@keyframes helloFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* 뒤로 가기 버튼 */
+
+.hello-back {
+  position: absolute;
+  top: 35px;
+  left: 50px;
+
+  background: none;
+  border: none;
+
+  color: #858585;
+  font-family: inherit;
+  font-size: 15px;
+
+  z-index: 10;
+  cursor: pointer;
+}
+
+.hello-back:hover {
+  color: #45413d;
+}
+
+
+/* 타자기 전체 영역 */
+
+.typewriter-scene {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+
+  width: min(650px, 90vw, 85dvh);
+  height: 100%;
+
+  transform: translateX(-50%);
+}
+
+
+/* 타자기 본체 */
+
+.typewriter-body {
+  position: absolute;
+  bottom: -240px;
+  left: 50%;
+
+  width: 100%;
+  height: auto;
+
+  display: block;
+  opacity: 1;
+  visibility: visible;
+
+  transform: translateX(-50%);
+
+  z-index: 3;
+  pointer-events: none;
+
+  animation: typewriterEnter 1.2s ease both;
+}
+
+@keyframes typewriterEnter {
+  from {
+    transform: translate(-50%, 100%);
+  }
+
+  to {
+    transform: translate(-50%, 0);
+  }
+}
+
+
+/* 움직이는 종이 */
+
+.typewriter-paper {
+  position: absolute;
+  width: 90%;
+  aspect-ratio: 1086 / 1448;
+
+  left: 50%;
+  bottom: 100px;
+
+  transform: translate(
+    -50%,
+    var(--paper-offset, 180px)
+  );
+
+  z-index: 2;
+
+  transition: transform 0.35s ease-out;
+}
+
+.paper-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 120%;
+
+  object-fit: contain;
+}
+
+
+/* 종이 위 글씨 영역 */
+
+.paper-content {
+  position: absolute;
+
+  top: 26%;
+  left: 10%;
+  right: 10%;
+
+  text-align: center;
+  z-index: 4;
+}
+
+.typed-message {
+  font-size: 21px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+
+  font-weight: 400;
+  color: #45413d;
+}
+
+
+/* Hello! */
+
+.typing-hello {
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+.typing-hello {
+  display: block;
+  width: 100%;
+  text-align: center;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.small-question {
+  font-size: 15px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.paper-options button {
+  font-size: 13px;
+}
+
+/* 타이핑 커서 */
+
+.typing-caret {
+  animation: caretBlink 0.7s infinite;
+}
+
+@keyframes caretBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+
+/* Of course! 버튼 */
+
+.paper-options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin-top: 25px;
+
+  animation: helloFadeIn 0.8s ease both;
+}
+
+.paper-options button {
+  border: none;
+  border-bottom: 1px dashed #aaa;
+  background: transparent;
+
+  padding: 4px 8px;
+
+  font-family: inherit;
+  font-size: 15px;
+  color: #777777;
+
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.paper-options button:hover {
+  color: #222222;
+  border-color: #222222;
+}
+
+
+/* 자기소개 화면 전환 모션 */
+
+/* 자기소개 페이지 종이 배경 */
+
+.profile-paper-bg {
+  position: absolute;
+  inset: 0;
+
+  background-image: url("/images/typewriter-paper.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  opacity: 0;
+
+  pointer-events: none;
+  z-index: 1;
+
+  animation: profilePaperFade 1.2s ease 0.6s forwards;
+}
+
+@keyframes profilePaperFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0.15;
+  }
+}
+
+.scene-out .typewriter-body {
+  animation: typewriterExit 1.2s ease both;
+}
+
+.scene-out {
+  pointer-events: none;
+}
+
+@keyframes paperExit {
+  from {
+    transform: translate(
+      -50%,
+      var(--paper-offset, 60px)
+    );
+
+    opacity: 1;
+  }
+
+  to {
+    transform: translate(-50%, -100%) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes typewriterExit {
+  from {
+    transform: translate(-50%, 0);
+  }
+
+  to {
+    transform: translate(-50%, 100%);
+  }
+}
+
+
+/* 자기소개 페이지 */
+
+.hello-profile {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 85%;
+
+  transform: translate(-50%, -50%);
+  text-align: center;
+
+  animation: helloFadeIn 1.5s ease 0.8s both;
+}
+
+.hello-profile p {
+  font-size: 13px;
+  color: #999999;
+  margin-bottom: 20px;
+}
+
+.hello-profile h1 {
+  font-size: 42px;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.hello-profile h2 {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.profile-description {
+  margin-top: 35px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+/* 십자수 Hello! */
+
+.typing-hello {
+  display: inline-block;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.stitched-hello {
+  width: 135px;
+  height: auto;
+  overflow: visible;
+  vertical-align: middle;
+}
+
+.hello-stitch {
+  fill: none;
+  stroke: #45413d;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+
+  opacity: 0;
+  animation: helloStitchReveal 0.2s ease forwards;
+}
+
+@keyframes helloStitchReveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+/* 부드러운 화면 전환 */
+
+.typewriter-scene.scene-out {
+  pointer-events: none;
+  animation: sceneFadeOut 1.2s ease-in-out forwards;
+}
+
+/* 기존 개별 전환 모션 제거 */
+
+.scene-out .typewriter-paper,
+.scene-out .typewriter-body,
+.scene-out .paper-content {
+  animation: none;
+}
+
+@keyframes sceneFadeOut {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, 60px);
+  }
+}
+/* 자기소개 페이지에서만 스크롤 허용 */
+
+.hello-page.profile-mode {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* 자기소개 전체 콘텐츠 */
+
+.profile-mode .hello-profile {
+  position: relative;
+  top: auto;
+  left: auto;
+
+  width: 100%;
+  height: auto;
+
+  transform: none;
+  margin: 0;
+
+  animation: helloFadeIn 1s ease 1.2s both;
+}
+
+/* 각 콘텐츠 영역 */
+
+.profile-section {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+/* 스크롤바 숨기기 */
+
+.hello-page.profile-mode {
+  scrollbar-width: none;
+}
+
+.hello-page.profile-mode::-webkit-scrollbar {
+  display: none;
+}
+
+/* 뒤로 가기 버튼 위치 고정 */
+
+.hello-page.profile-mode .hello-back {
+  position: fixed;
+}
+/* 자기소개 페이지 배경 */
+
+.hello-page.profile-mode::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  filter: blur(3px);
+
+  width: 100%;
+  height: 300dvh;
+
+  background-image: url("/images/paper.webp.jpg");
+  background-size: 100% 100dvh;
+  background-position: center top;
+  background-repeat: repeat-y;
+
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  animation: aboutBackgroundFade 1.5s ease 0.8s forwards;
+}
+
+@keyframes aboutBackgroundFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0.3;
+  }
+}
+
+/* 자기소개 콘텐츠를 배경 위에 배치 */
+
+.profile-mode .hello-profile {
+  position: relative;
+  z-index: 1;
+}
+/* 자기소개 페이지 스크롤 활성화 */
+
+.hello-page.profile-mode {
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* 자기소개 콘텐츠 영역 */
+
+.profile-mode .hello-profile {
+  position: relative;
+  inset: auto;
+  transform: none;
+
+  width: 100%;
+  height: auto;
+  min-height: 300dvh;
+
+  margin: 0;
+  z-index: 1;
+}
+
+/* 각 섹션 */
+
+.profile-section {
+  width: 100%;
+  min-height: 100dvh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 테스트용 스크롤바 표시 */
+
+.hello-page.profile-mode {
+  scrollbar-width: thin;
+}
+
+.hello-page.profile-mode::-webkit-scrollbar {
+  display: block;
+  width: 5px;
+}
+
+.hello-page.profile-mode::-webkit-scrollbar-thumb {
+  background: #cccccc;
+}
+/* 자기소개 첫 번째 화면 */
+
+.profile-intro {
+  position: relative;
+  min-height: 100dvh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 상단 제목 */
+
+.profile-heading {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  font-family: "Cutive Mono", monospace;
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: #777;
+}
+
+/* 전체 레이아웃 */
+
+.profile-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 85px;
+  width: 80%;
+  max-width: 1000px;
+}
+
+/* 프로필 사진 */
+
+.profile-photo {
+  width: 300px;
+  flex-shrink: 0;
+}
+
+.profile-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+
+  filter: grayscale(35%)
+        saturate(0.85)
+        contrast(0.9)
+        brightness(1.05);
+}
+
+/* 오른쪽 자기소개 */
+
+.profile-info {
+  width: 360px;
+  text-align: left;
+  color: #45413d;
+}
+
+/* YEDAM 십자수 */
+
+.profile-stitch-title {
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.profile-stitch-title svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* YEDAM 십자수 애니메이션 */
+
+.profile-stitch {
+  fill: none;
+  stroke: #45413d;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+
+  opacity: 0;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+
+  animation: stitchDraw 0.45s ease-in-out forwards;
+}
+
+@keyframes stitchDraw {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 한글 이름 */
+
+.profile-name {
+  font-family: "Pretendard", sans-serif;
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.8px;
+
+  margin-bottom: 18px;
+}
+
+/* 생년월일과 이메일 */
+
+.profile-details {
+  font-family: "Cutive Mono", monospace;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.profile-details p {
+  font-size: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+.profile-details a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 점선 */
+
+.profile-divider {
+  width: 100%;
+  border-top: 1px dashed #b5b5b5;
+  margin: 25px 0;
+}
+
+/* 한글 이름과 영문 이름 */
+
+.profile-name {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+
+  font-family: "Pretendard", sans-serif;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.profile-name-en {
+  font-family: "Cutive Mono", monospace;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #858585;
+}
