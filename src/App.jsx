@@ -153,7 +153,7 @@ useEffect(() => {
   ))}
 </div>
         <img
-  src="/images/intro.webp.png"
+  src={`${import.meta.env.BASE_URL}images/intro.webp.png`}
   alt="Website Project"
   className="main-image"
 />
