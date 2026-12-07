@@ -131,7 +131,7 @@ function HelloPage({ onBack }) {
           }}
         >
           <img
-            src="/images/typewriter-paper.png"
+            src={`${import.meta.env.BASE_URL}images/typewriter-paper.png`}
             alt=""
             className="paper-image"
           />
@@ -183,7 +183,7 @@ function HelloPage({ onBack }) {
 
         {/* 타자기 본체 */}
         <img
-          src="/images/typewriter.png"
+          src={`${import.meta.env.BASE_URL}images/typewriter.png`}
           alt="Vintage typewriter"
           className="typewriter-body"
         />
