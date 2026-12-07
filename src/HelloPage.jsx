@@ -199,7 +199,7 @@ function HelloPage({ onBack }) {
 
     <div className="profile-photo">
       <img
-        src="/images/profile.jpg"
+        src={`${import.meta.env.BASE_URL}images/profile.jpg`}
         alt="Yedam Kim"
       />
     </div>
